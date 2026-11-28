@@ -39,6 +39,89 @@ public abstract class EquipoReparacion {
         
     }
     
+    public String getCodigoOrden(){
+        
+        return codigoOrden;
+    }
+    
+    public String getNombreCliente(){
+        
+        return nombreCliente;
+    }
+    
+    public void setNombreCliente(String nombreCliente){
+        
+        if(nombreCliente == null || nombreCliente.trim().isEmpty()){
+            
+            throw new IllegalArgumentException("El nombre no puede estar vacio");
+        }
+        this.nombreCliente = nombreCliente;
+    }
+    
+    public String fallaReportada(){
+        
+        return fallaReportada;
+    }
+    
+    public void setFallaReportada(String fallaReportada){
+        
+        if(fallaReportada == null || fallaReportada.trim().length() < 5){
+            
+            throw new IllegalArgumentException("La falla debe tener minimo 5 caracteres");
+        }
+        this.fallaReportada = fallaReportada;
+    }
+    
+    public String getEstado(){
+        
+        return estado;
+    }
+    
+    public void setEstado(String estado){
+        
+        if(estado == null || !(estado.equals("Recibido")
+                || estado.equals("En_Diagnostico")
+                || estado.equals("Listo_Entrega"))){
+            
+            throw new IllegalArgumentException("Estado Invalido");
+        }
+        
+        this.estado = estado;
+            
+    }
+    
+    public String getUrgencia(){
+        
+        return urgencia;
+    }
+    
+    public void setUrgencia(String urgencia){
+        
+        if(urgencia == null || !(urgencia.equals("Normal")
+                || urgencia.equals("Prioritario")
+                || urgencia.equals("Garantia"))){
+            
+            throw new IllegalArgumentException("Urgencia Invalida");
+        }
+        
+        this.urgencia = urgencia;
+    }
+    
+    public int getHorasManoObra(){
+        
+        return horasManoObra;
+    }
+    
+    public void setHorasManoObra(int horasManoObra){
+        
+        if(horasManoObra < 1 || horasManoObra > 40){
+            
+            throw new IllegalArgumentException("Las Horas no son validas");
+        }
+        
+        this.horasManoObra = horasManoObra;
+    }
+    
     
     
     
