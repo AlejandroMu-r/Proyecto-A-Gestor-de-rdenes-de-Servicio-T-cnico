@@ -16,7 +16,7 @@ public abstract class EquipoReparacion {
     private String estado;
     private String urgencia;
     private int horasManoObra;
-    private boolean respaloDatos;
+    private boolean respaldoDatos;
     private boolean limpiezaInterna;
     
     
@@ -122,6 +122,30 @@ public abstract class EquipoReparacion {
         this.horasManoObra = horasManoObra;
     }
     
+    public boolean isRespaldoDatos(){
+        
+        return respaldoDatos;
+    }
+    
+    public void setRespadoDatos(boolean respaldoDatos){
+        
+        this.respaldoDatos = respaldoDatos;
+    }
+    
+    public boolean isLimpiezaInterna(){
+        
+        return limpiezaInterna;
+    }
+    
+    public void setLimpiezaInterna(boolean limpiezaInterna){
+        
+        this.limpiezaInterna = limpiezaInterna;
+    }
+    
+    public abstract double calcularPresupuesto();
+    
+    
+    public abstract String getEspecificationTecnical();
     
     
     
