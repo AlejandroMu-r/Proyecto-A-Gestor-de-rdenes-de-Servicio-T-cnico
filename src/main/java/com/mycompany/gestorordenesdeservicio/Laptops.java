@@ -13,7 +13,7 @@ public class Laptops extends EquipoReparacion {
    private boolean esGamer;
    private boolean requiereRepuestoImportado;
    
-   public Laptop(String nombreCliente, String fallaReportada, String urgencia, int horasManoObra, boolean respaldoDatos, boolean limpiezaInterna, boolean esGamer, boolean requiereRepuestoImportado){
+   public Laptops(String nombreCliente, String fallaReportada, String urgencia, int horasManoObra, boolean respaldoDatos, boolean limpiezaInterna, boolean esGamer, boolean requiereRepuestoImportado){
        
        super(nombreCliente, fallaReportada, urgencia, horasManoObra, respaldoDatos, limpiezaInterna);
        
@@ -21,7 +21,7 @@ public class Laptops extends EquipoReparacion {
        setRequiereRepuestoImportado(requiereRepuestoImportado);
    }
    
-   public boolean isesGamer(){
+   public boolean isEsGamer(){
        
        return esGamer;
    }
@@ -38,7 +38,7 @@ public class Laptops extends EquipoReparacion {
        return requiereRepuestoImportado;
    }
    
-   public void setRequiereRepuestoImportad(boolean requiereRepuestoImportado){
+   public void setRequiereRepuestoImportado(boolean requiereRepuestoImportado){
        
        
        this.requiereRepuestoImportado = requiereRepuestoImportado;
@@ -55,9 +55,30 @@ public class Laptops extends EquipoReparacion {
            
            precioHora = 500;
        }
+       else{
+           
+           precioHora = 350;
+       }
+       
+       double total = getHorasManoObra()*precioHora;
+       
+       if(requiereRepuestoImportado == true){
+           
+           total = total+1200;
+       }
        
        
+       return total;
    }
+   
+   @Override
+   
+   public String getEspecificacionTecnica(){
+       
+       return "Tipo de equipo: Laptop " + "\n Es Gamer: " + esGamer + "\n Requiere repuestos Importados: " + requiereRepuestoImportado;
+    
+    
+}
    
    
    

@@ -10,7 +10,7 @@ package com.mycompany.gestorordenesdeservicio;
  */
 public abstract class EquipoReparacion {
     
-    private String codigoOrden;
+    private final String codigoOrden;
     private String nombreCliente;
     private String fallaReportada;
     private String estado;
@@ -28,14 +28,14 @@ public abstract class EquipoReparacion {
         this.codigoOrden = "ORD-" + contadorOrden;
         contadorOrden++;
         
-        this.estado = "Recibido";
+        this.estado = "RECIBIDO";
         
         setNombreCliente(nombreCliente);
         setFallaReportada(fallaReportada);
         setUrgencia(urgencia);
         setHorasManoObra(horasManoObra);
         setRespaldoDatos(respaldoDatos);
-        setLimpiezaInterna(limpiezaInterna);
+        setLimpiezaInterna(limpiezainterna);
         
     }
     
@@ -58,7 +58,7 @@ public abstract class EquipoReparacion {
         this.nombreCliente = nombreCliente;
     }
     
-    public String fallaReportada(){
+    public String getfallaReportada(){
         
         return fallaReportada;
     }
@@ -127,7 +127,7 @@ public abstract class EquipoReparacion {
         return respaldoDatos;
     }
     
-    public void setRespadoDatos(boolean respaldoDatos){
+    public void setRespaldoDatos(boolean respaldoDatos){
         
         this.respaldoDatos = respaldoDatos;
     }
@@ -145,7 +145,7 @@ public abstract class EquipoReparacion {
     public abstract double calcularPresupuesto();
     
     
-    public abstract String getEspecificationTecnical();
+    public abstract String getEspecificacionTecnica();
     
     
     
