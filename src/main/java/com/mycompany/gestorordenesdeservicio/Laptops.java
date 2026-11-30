@@ -44,5 +44,22 @@ public class Laptops extends EquipoReparacion {
        this.requiereRepuestoImportado = requiereRepuestoImportado;
    }
    
+   @Override
+   
+   public double calcularPresupuesto(){
+       
+       
+       double precioHora;
+       
+       if(esGamer == true){
+           
+           precioHora = 500;
+       }
+       
+       
+   }
+   
+   
+   
 
 }
