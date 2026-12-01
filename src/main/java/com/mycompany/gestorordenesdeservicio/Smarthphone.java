@@ -35,6 +35,6 @@ public class Smartphone extends EquipoReparacion {
 
     @Override
     public String getEspecificacionTecnica() {
-        return "Smartphone " + sistemaOperativo + (cambioPantalla ? " | Cambio de pantalla" : "");
+        return "Smartphone " + sistemaOperativo + (cambioPantalla ?" |Cambio de pantalla" : "");
     }
 }
