@@ -13,10 +13,11 @@ public class ConsolaVideojuegos  extends EquipoReparacion {
     
      private int cantidadControles;
 
-    public ConsolaVideojuegos(String cliente, String falla, Urgencia urgencia, int horas,
-                              boolean respaldo, boolean limpieza, int controles) {
+    public ConsolaVideojuegos(String cliente, String falla, String urgencia, int horas,
+                              boolean respaldo, boolean limpieza, int cantidadControles) {
         super(cliente, falla, urgencia, horas, respaldo, limpieza);
-        setCantidadControles(controles);
+        
+        setCantidadControles(cantidadControles);
     } 
 
     public int getCantidadControles(){
@@ -32,11 +33,13 @@ public class ConsolaVideojuegos  extends EquipoReparacion {
     @Override
     public double calcularPresupuesto(){
         double subtotal = getHorasManoObra() * 300.00 + cantidadControles * 150.00;
-        return aplicarServiciosYUrgencia(subtotal);
+        
+        
+        return aplicarServiciosYUrgencias(subtotal);
     }
     
     @Override   
-    public String getEspecificationTecnical(){
+    public String getEspecificacionTecnica(){
         return"Consola de Videojuegos || Controles revisados: " + cantidadControles;
     }
 

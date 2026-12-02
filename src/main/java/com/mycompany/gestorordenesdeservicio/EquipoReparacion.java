@@ -147,6 +147,27 @@ public abstract class EquipoReparacion {
     
     public abstract String getEspecificacionTecnica();
     
+    protected double aplicarServiciosYUrgencias(double subtotal){
+        
+        if(isRespaldoDatos()){
+            
+            subtotal += 300;
+        }
+        
+        if(isLimpiezaInterna()){
+            
+            
+            subtotal += 200;
+        }
+        
+        if(getUrgencia().equals("Prioritario")){
+            
+            
+            subtotal *= 1.20;
+        }
+        
+        return subtotal;
     
+    }
     
 }

@@ -10,15 +10,19 @@ package com.mycompany.gestorordenesdeservicio;
  */
 package modelo;
 
-public class Smartphone extends EquipoReparacion {
+public class Smarthphone extends EquipoReparacion {
     private String sistemaOperativo;
     private boolean cambioPantalla;
 
-    public Smartphone(String cliente, String falla, Urgencia urgencia, int horas,
-                      boolean respaldo, boolean limpieza, String so, boolean pantalla) {
-        super(cliente, falla, urgencia, horas, respaldo, limpieza);
-        setSistemaOperativo(so);
-        this.cambioPantalla = pantalla;
+    public Smarthphone(String cliente, String falla, String urgencia, int horas,
+                      boolean respaldoDatos, boolean limpiezaInterna, String sistemaOperativo, boolean cambioPantalla) {
+        
+        super(cliente, falla, urgencia, horas, respaldoDatos, limpiezaInterna);
+        
+        
+        setSistemaOperativo(sistemaOperativo);
+        
+        this.cambioPantalla = cambioPantalla;
     }
 
     public void setSistemaOperativo(String so) {
@@ -29,8 +33,9 @@ public class Smartphone extends EquipoReparacion {
 
     @Override
     public double calcularPresupuesto() {
+        
         double subtotal = getHorasManoObra() * 250.00 + (cambioPantalla ? 1800.00 : 0);
-        return aplicarServiciosYUrgencia(subtotal);
+        return aplicarServiciosYUrgencias(subtotal);
     }
 
     @Override
