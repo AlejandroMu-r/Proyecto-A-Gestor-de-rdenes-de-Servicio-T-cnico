@@ -151,19 +151,24 @@ public abstract class EquipoReparacion {
         
         if(isRespaldoDatos()){
             
-            subtotal += 300;
+            subtotal += 200;
         }
         
         if(isLimpiezaInterna()){
             
             
-            subtotal += 200;
+            subtotal += 150;
+        }
+        
+        if(getUrgencia().equalsIgnoreCase("Garantia")){
+            
+            return 0.00;
         }
         
         if(getUrgencia().equals("Prioritario")){
             
             
-            subtotal *= 1.20;
+            subtotal *= 1.25;
         }
         
         return subtotal;
