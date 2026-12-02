@@ -8,7 +8,6 @@ package com.mycompany.gestorordenesdeservicio;
  *
  * @author jerar
  */
-package modelo;
 
 public class Smarthphone extends EquipoReparacion {
     private String sistemaOperativo;
