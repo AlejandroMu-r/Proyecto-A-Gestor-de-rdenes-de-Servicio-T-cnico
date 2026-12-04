@@ -26,8 +26,6 @@ public abstract class EquipoReparacion {
             int horasManoObra, boolean respaldoDatos, boolean limpiezainterna){
         
         this.codigoOrden = "ORD-" + contadorOrden;
-        contadorOrden++;
-        
         this.estado = "RECIBIDO";
         
         setNombreCliente(nombreCliente);
@@ -37,6 +35,7 @@ public abstract class EquipoReparacion {
         setRespaldoDatos(respaldoDatos);
         setLimpiezaInterna(limpiezainterna);
         
+        contadorOrden++;
     }
     
     public String getCodigoOrden(){
@@ -79,9 +78,9 @@ public abstract class EquipoReparacion {
     
     public void setEstado(String estado){
         
-        if(estado == null || !(estado.equals("Recibido")
-                || estado.equals("En_Diagnostico")
-                || estado.equals("Listo_Entrega"))){
+        if(estado == null || !(estado.equals("RECIBIDO")
+                || estado.equals("EN_DIAGNOSTICO")
+                || estado.equals("LISTO_ENTREGA"))){
             
             throw new IllegalArgumentException("Estado Invalido");
         }
