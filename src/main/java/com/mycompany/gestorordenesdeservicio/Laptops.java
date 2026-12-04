@@ -68,7 +68,7 @@ public class Laptops extends EquipoReparacion {
        }
        
        
-       return total;
+       return aplicarServiciosYUrgencias(total);
    }
    
    @Override
