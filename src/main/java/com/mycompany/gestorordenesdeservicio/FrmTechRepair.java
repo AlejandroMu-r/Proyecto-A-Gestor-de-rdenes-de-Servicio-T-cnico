@@ -3,6 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package com.mycompany.gestorordenesdeservicio;
+import java.util.ArrayList;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -13,9 +16,15 @@ public class FrmTechRepair extends javax.swing.JPanel {
     /**
      * Creates new form FrmTechRepair
      */
+    private ArrayList<EquipoReparacion>listaOrdenes=new ArrayList<>();
+
     public FrmTechRepair() {
         initComponents();
+     btnRegistrar.addActionListener(e -> registrarOrden());
+    btnAvanzarEstado.addActionListener(e -> avanzarEstado());
+    cmbFiltroEstado.addActionListener(e -> filtrarOrdenes()); 
     }
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -345,6 +354,134 @@ public class FrmTechRepair extends javax.swing.JPanel {
 
     private void chkLaptopGamerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkLaptopGamerActionPerformed
         // TODO add your handling code here:
+        }
+
+      private void registrarOrden(){
+           try{
+
+        String cliente = txtCliente.getText();
+        String falla = txtFalla.getText();
+
+        int horas =
+                (Integer) spnHoras1.getValue();
+
+        boolean respaldo =
+                chkRespaldo.isSelected();
+
+        boolean limpieza =
+                chkLimpieza.isSelected();
+
+        String urgencia = "Normal";
+
+        if(rbdPrioritario.isSelected()){
+
+            urgencia = "Prioritario";
+
+        }else if(rbdGarantia.isSelected()){
+
+            urgencia = "Garantia";
+        }
+
+        EquipoReparacion equipo;
+
+        String tipo =
+                cmbTipoEquipo.getSelectedItem().toString();
+
+        if(tipo.equals("Smarthphone")){
+
+            equipo = new Smarthphone(cliente,falla,urgencia,horas,respaldo,limpieza,"Android",chkCambioPantalla1.isSelected());
+
+        }
+        else if(tipo.equals("Laptop")){
+
+            equipo = new Laptops(cliente,falla,urgencia,horas,respaldo,limpieza,chkLaptopGamer.isSelected(),chkRepuestoImportado.isSelected());
+        }
+        else{
+
+            equipo = new ConsolaVideojuegos(cliente,falla,urgencia,horas,respaldo,limpieza,(Integer) spnControles.getValue());
+        }
+
+        listaOrdenes.add(equipo);
+
+        actualizarTabla();
+
+        actualizarRecaudacion();
+
+        JOptionPane.showMessageDialog(this,"Orden registrada correctamente");
+           }
+           catch(IllegalArgumentException ex){
+        JOptionPane.showMessageDialog(this,ex.getMessage());
+    }
+          
+}
+      private void actualizarTabla(){
+          DefaultTableModel modelo =
+         (DefaultTableModel) tblOrdenes.getModel();
+          modelo.setRowCount(0);
+
+    for (EquipoReparacion equipo : listaOrdenes) {
+
+        modelo.addRow(new Object[]{
+
+            equipo.getCodigoOrden(),
+            equipo.getNombreCliente(),
+            equipo.getClass().getSimpleName(),
+            equipo.getEspecificacionTecnica(),
+            equipo.getUrgencia(),
+            equipo.getEstado(),
+            equipo.calcularPresupuesto()
+        });
+    }
+}
+      private void avanzarEstado(){
+    int fila = tblOrdenes.getSelectedRow();
+    
+    if (fila == -1) {
+        JOptionPane.showMessageDialog(this,"Seleccione una orden.");
+        return;
+    }
+
+    EquipoReparacion equipo = listaOrdenes.get(fila);
+
+    if (equipo.getEstado().equals("RECIBIDO")) {
+
+        equipo.setEstado("EN_DIAGNOSTICO");
+
+    } else if (equipo.getEstado().equals("EN_DIAGNOSTICO")) {
+
+        equipo.setEstado("LISTO_ENTREGA");
+
+    } else {
+        JOptionPane.showMessageDialog(this,"La orden ya está finalizada");
+    }
+    actualizarTabla();
+}
+      
+      private void filtrarOrdenes(){
+          String filtro =
+            cmbFiltroEstado.getSelectedItem().toString();
+
+    DefaultTableModel modelo =
+            (DefaultTableModel) tblOrdenes.getModel();
+
+    modelo.setRowCount(0);
+
+    for (EquipoReparacion equipo : listaOrdenes) {
+
+        if (filtro.equals("Todos")|| equipo.getEstado().equals(filtro)) {
+
+            modelo.addRow(new Object[]{equipo.getCodigoOrden(),equipo.getNombreCliente(),equipo.getClass().getSimpleName(),equipo.getEspecificacionTecnica(),equipo.getUrgencia(),equipo.getEstado(),equipo.calcularPresupuesto()});
+        }
+    }
+}
+ 
+      private void actualizarRecaudacion(){
+    double total = 0;
+    for (EquipoReparacion equipo : listaOrdenes) {
+        total += equipo.calcularPresupuesto();
+    }
+    lblRecaudacion.setText("Recaudacion Proyectada Total: L. "+ String.format("%.2f", total));
+   
     }//GEN-LAST:event_chkLaptopGamerActionPerformed
 
 

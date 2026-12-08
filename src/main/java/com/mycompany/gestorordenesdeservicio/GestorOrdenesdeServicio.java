@@ -4,7 +4,7 @@
 
 package com.mycompany.gestorordenesdeservicio;
 
-import Vista.FrmTechRepair;
+
 
 /**
  *
@@ -13,8 +13,18 @@ import Vista.FrmTechRepair;
 public class GestorOrdenesdeServicio {
 
     public static void main(String[] args) {
-FrmTechRepair ventana = new FrmTechRepair();
+    javax.swing.JFrame frame =new javax.swing.JFrame("TechRepair");
 
-    ventana.setVisible(true);
+        frame.setDefaultCloseOperation(
+                javax.swing.JFrame.EXIT_ON_CLOSE);
+
+        frame.setContentPane(
+                new FrmTechRepair());
+
+        frame.pack();
+
+        frame.setLocationRelativeTo(null);
+
+        frame.setVisible(true);
     }
 }
