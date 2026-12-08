@@ -4,6 +4,8 @@
 
 package com.mycompany.gestorordenesdeservicio;
 
+import Vista.FrmTechRepair;
+
 /**
  *
  * @author aleja
@@ -11,6 +13,8 @@ package com.mycompany.gestorordenesdeservicio;
 public class GestorOrdenesdeServicio {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+FrmTechRepair ventana = new FrmTechRepair();
+
+    ventana.setVisible(true);
     }
 }
