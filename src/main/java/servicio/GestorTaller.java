@@ -65,7 +65,7 @@ public class GestorTaller {
         }
         else if(equipo.getEstado().equals("EN_DIAGNOSTICO")){
             
-            equipo.setEstado("Listo_Entrega");
+            equipo.setEstado("LISTO_ENTREGA");
         }
         else{
             

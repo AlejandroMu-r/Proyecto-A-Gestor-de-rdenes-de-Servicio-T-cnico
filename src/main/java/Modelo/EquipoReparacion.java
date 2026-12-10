@@ -96,9 +96,9 @@ public abstract class EquipoReparacion {
     
     public void setUrgencia(String urgencia){
         
-        if(urgencia == null || !(urgencia.equals("Normal")
-                || urgencia.equals("Prioritario")
-                || urgencia.equals("Garantia"))){
+        if(urgencia == null || !(urgencia.equals("NORMAL")
+                || urgencia.equals("PRIORITARIO")
+                || urgencia.equals("GARANTIA"))){
             
             throw new IllegalArgumentException("Urgencia Invalida");
         }
@@ -159,12 +159,12 @@ public abstract class EquipoReparacion {
             subtotal += 150;
         }
         
-        if(getUrgencia().equalsIgnoreCase("Garantia")){
+        if(getUrgencia().equalsIgnoreCase("GARANTIA")){
             
             return 0.00;
         }
         
-        if(getUrgencia().equals("Prioritario")){
+        if(getUrgencia().equals("PRIORITARIO")){
             
             
             subtotal *= 1.25;
