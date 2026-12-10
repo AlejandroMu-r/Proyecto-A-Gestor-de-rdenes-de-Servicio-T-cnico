@@ -27,6 +27,8 @@ GestorOrdenesdeServicio/
             └── com/mycompany/gestorordenesdeservicio/
                 └── GestorOrdenesdeServicio.java
 
+
+
 Para que sirven cada Paquete?
 
 Modelo	Define la clase abstracta EquipoReparacion y sus subclases con las reglas de cálculo.
